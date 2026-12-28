@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Luthier Parametric",
     "author": "Jan Kokeš <kokeskokeskokes@gmail.com>",
-    "version": (1, 3, 1),
+    "version": (1, 3, 2),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Luthier",
     "description": "Multi-neck & multi-course parametric string instrument generator",
@@ -1254,7 +1254,7 @@ class LUTHIER_OT_AddMeshInstrument(Operator):
         row.prop(self, "scale_to_mm")
         layout.prop(self, "resolution")
 
-        if not self.use_preset_multi_groups:
+        if True:
             row = layout.row(align=True)
             row.prop(self, "has_neck", toggle=True)
             row.prop(self, "has_fretboard", toggle=True)
@@ -1317,6 +1317,11 @@ class LUTHIER_OT_AddMeshInstrument(Operator):
 
         if self.use_preset_multi_groups:
             load_preset_into_settings(props, self.preset)
+            if len(props.groups) > 0:
+                grp = props.groups[0]
+                for k in GROUP_KEYS:
+                    if k != "name" and hasattr(self, k) and hasattr(grp, k):
+                        setattr(grp, k, getattr(self, k))
         else:
             props.groups.clear()
             grp = props.groups.add()
@@ -1327,6 +1332,7 @@ class LUTHIER_OT_AddMeshInstrument(Operator):
             props.active_group_index = 0
 
         return bpy.ops.luthier.generate_neck()
+
 
 
 def menu_func_add(self, context):
