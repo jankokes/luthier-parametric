@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Luthier Parametric",
     "author": "Jan Kokeš <kokeskokeskokes@gmail.com>",
-    "version": (1, 3, 2),
+    "version": (1, 3, 3),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Luthier",
     "description": "Multi-neck & multi-course parametric string instrument generator",
@@ -183,12 +183,12 @@ BUILTIN_PRESETS = {
     "CELLO": {
         "label": "Cello",
         "groups": [_g("Cello Fingerboard", "A, D, G, C", "[28, 38, 52, 68]",
-                      690.0, 24, 22.0, 48.0, 32.0, 62.0, temp="PYTHAGOREAN", fw=0.01, rad_n=0.32, rad_b=0.45, romberg=2.0, act_b=5.5, act_t=3.8, br_b=5.0, br_t=2.0, fb_d=8.0, nk_n=20.0, nk_b=24.0, nut_t=6.0, br_t_mm=9.0, has_frets=False)],
+                      690.0, 24, 22.0, 48.0, 32.0, 62.0, temp="PYTHAGOREAN", fw=0.01, rad_n=0.32, rad_b=0.45, act_b=5.5, act_t=3.8, br_b=5.0, br_t=2.0, fb_d=8.0, nk_n=20.0, nk_b=24.0, nut_t=6.0, br_t_mm=9.0, has_frets=False)],
     },
     "DOUBLE_BASS": {
         "label": "Double Bass",
         "groups": [_g("Double Bass Fingerboard", "G, D, A, E", "[65, 85, 105, 130]",
-                      1050.0, 24, 31.0, 76.0, 43.0, 92.0, temp="PYTHAGOREAN", fw=0.01, rad_n=0.35, rad_b=0.48, romberg=3.0, act_b=7.5, act_t=5.5, br_b=7.0, br_t=3.0, fb_d=11.0, nk_n=27.0, nk_b=32.0, nut_t=8.0, br_t_mm=14.0, has_frets=False)],
+                      1050.0, 24, 31.0, 76.0, 43.0, 92.0, temp="PYTHAGOREAN", fw=0.01, rad_n=0.35, rad_b=0.48, act_b=7.5, act_t=5.5, br_b=7.0, br_t=3.0, fb_d=11.0, nk_n=27.0, nk_b=32.0, nut_t=8.0, br_t_mm=14.0, has_frets=False)],
     },
     "BANJO": {
         "label": "Banjo (5-String)",
