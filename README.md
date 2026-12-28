@@ -4,7 +4,11 @@
 
 **Luthier Parametric** is a precision 3D procedural generator designed for 3D artists, luthiers, CAD workflows, CNC routing, and 3D printing. Generate historically accurate early instruments, modern multi-scale guitars, or completely custom multi-neck string banks at true-to-life millimeter dimensions.
 
----
+
+
+https://github.com/user-attachments/assets/22f581df-87c2-4dfd-ba3b-09fe4ce6e002
+
+
 
 ## ✨ Core Features
 
