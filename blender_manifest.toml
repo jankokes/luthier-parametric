@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "luthier_parametric"
+version = "1.3.0"
+name = "Luthier Parametric"
+tagline = "Parametric string instrument generator"
+maintainer = "Kokes"
+type = "add-on"
+
+website = "https://blender.org"
+
+tags = ["Add Mesh", "Modeling"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+[permissions]
+files = "Save and load custom instrument presets"
