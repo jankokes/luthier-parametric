@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Luthier Parametric",
     "author": "Jan Kokeš <kokeskokeskokes@gmail.com>",
-    "version": (1, 3, 0),
+    "version": (1, 3, 1),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Luthier",
     "description": "Multi-neck & multi-course parametric string instrument generator",
@@ -237,7 +237,7 @@ BUILTIN_PRESETS = {
                415.0, 29, 24.0, 32.0, 32.0, 40.0, fw=1.5, act_b=2.0, act_t=1.6, fb_d=5.0, has_neck=False, has_fb=True, has_frets=True, ox=105.0),
             _g("Fanned Harp Accompaniment (27 Strings)", "Eb, Bb, F, C, G, D, A, E, B, F#, C#, G#, Eb, Bb, F, C, G, D, A, E, B, F#, C#, G#, Eb, Bb, F",
                "[12,13,14,15,16,18,20,22,24,26,28,30,32,35,38,42,46,50,54,58,62,68,74,80,88,96,105]",
-               520.0, 12, 235.0, 155.0, 245.0, 165.0, fan_n=-22.0, fan_b=3.47, act_b=2.5, act_t=2.5, fb_d=4.0, nut_t=4.0, has_neck=False, has_fb=False, has_frets=False, ox=-15.0, oy=0.0, rz=3.47),
+               520.0, 12, 235.0, 155.0, 245.0, 165.0, fan_n=22.0, fan_b=3.47, act_b=2.5, act_t=2.5, fb_d=4.0, nut_t=4.0, has_neck=False, has_fb=False, has_frets=False, ox=-15.0, oy=0.0, rz=3.47),
         ],
     },
 
@@ -549,10 +549,11 @@ def generate_single_group(col, grp, grp_idx, vyhlazeni):
         tan_b = math.tan(to_rad(naklopenikobylky))
 
         for s in base_lines:
-            yn = dylkastruny - s[0][0] * tan_n
-            yb = 0.0 - s[1][0] * tan_b
+            yn = dylkastruny + s[0][0] * tan_n
+            yb = 0.0 + s[1][0] * tan_b
             res.append([[s[0][0], yn, s[0][2]], [s[1][0], yb, s[1][2]]])
         return res
+
 
 
     sikmystruny = skew_lines(struny)
@@ -604,8 +605,8 @@ def generate_single_group(col, grp, grp_idx, vyhlazeni):
                 struna.append([x, y, z])
                 if j == prazcu:
                     edo_div = float(max(5, grp.tones_per_octave)) if grp.temperament == "EQUAL" else 12.0
-                    overhang = (y - m[1][1]) * (1.0 - 1.0 / pow(2.0, 1.0 / edo_div))
-                    y_end = max(m[1][1], y - overhang)
+                    overhang = (y - m[1][1]) * (1.0 - 1.0 / pow(2.0, 0.65 / edo_div))
+                    y_end = y - overhang
                     t_end = 0.0 if (m[0][1] == m[1][1]) else (y_end - m[1][1]) / (m[0][1] - m[1][1])
                     x_end = m[1][0] + (m[0][0] - m[1][0]) * t_end
                     z_end = line_intersection([[y_end, 0], [y_end, 1]], [[m[0][1], m[0][2]], [m[1][1], m[1][2]]])[1]
@@ -613,6 +614,8 @@ def generate_single_group(col, grp, grp_idx, vyhlazeni):
                     alfa_end = math.acos(max(-1.0, min(1.0, prazec_end_od_stredu / polomerstruny)))
                     z_end -= math.sin(alfa_end) * vysoko
                     struna.append([x_end, y_end, z_end])
+
+
             hrubeprazce.append(struna)
         if grp.has_fretboard:
             jemneprazce = []
@@ -795,29 +798,32 @@ def generate_single_group(col, grp, grp_idx, vyhlazeni):
         created_objs.append(str_obj)
 
     if grp.has_neck:
-        obrys1 = [[strunynultak[0][0] + (strunykobylka[0][0] - strunynultak[0][0]) * i / (12 * vyhlazeni),
-                   strunynultak[0][1] + (strunykobylka[0][1] - strunynultak[0][1]) * i / (12 * vyhlazeni),
+        obrys1 = [[sikmystruny[0][0][0] + (sikmystruny[0][1][0] - sikmystruny[0][0][0]) * i / (12 * vyhlazeni),
+                   sikmystruny[0][0][1] + (sikmystruny[0][1][1] - sikmystruny[0][0][1]) * i / (12 * vyhlazeni),
                    -hloubkahmatniku] for i in range(12 * vyhlazeni + 1)]
-        obrys2 = [[strunynultak[-1][0] + (strunykobylka[-1][0] - strunynultak[-1][0]) * i / (12 * vyhlazeni),
-                   strunynultak[-1][1] + (strunykobylka[-1][1] - strunynultak[-1][1]) * i / (12 * vyhlazeni),
+        obrys2 = [[sikmystruny[-1][0][0] + (sikmystruny[-1][1][0] - sikmystruny[-1][0][0]) * i / (12 * vyhlazeni),
+                   sikmystruny[-1][0][1] + (sikmystruny[-1][1][1] - sikmystruny[-1][0][1]) * i / (12 * vyhlazeni),
                    -hloubkahmatniku] for i in range(12 * vyhlazeni + 1)]
         krk = []
         for i, o in enumerate(obrys1):
-            pom_el = line_intersection([[o[1], 0], [o[1], 1]], [[struny[0][0][1], pomerkruhukelipseukobylky], [struny[0][1][1], pomerkruhukelipseunultaku]])[1]
-            hl_krk = line_intersection([[o[1], 0], [o[1], 1]], [[struny[0][0][1], hloubkakrkuunultaku], [struny[0][1][1], hloubkakrkukobylky]])[1]
+            t_y = i / (12 * vyhlazeni)
+            pom_el = pomerkruhukelipseunultaku + (pomerkruhukelipseukobylky - pomerkruhukelipseunultaku) * t_y
+            hl_krk = hloubkakrkuunultaku + (hloubkakrkukobylky - hloubkakrkuunultaku) * t_y
             A, B = o, obrys2[i]
-            S = [B[0] + (A[0] - B[0]) * pom_el, A[1], A[2]]
+            S = [B[0] + (A[0] - B[0]) * pom_el, (A[1] + B[1]) / 2.0, A[2]]
             uhel, vejce = 0.0, [B]
             for j in range(1, 8 * vyhlazeni + 2):
                 uhel += 90.0 / (8 * vyhlazeni + 1)
                 db = rotate_around([S[0], S[2]], [B[0], B[2]], -uhel)
-                vejce.append([db[0], A[1], db[1]])
+                y_interp = B[1] + (A[1] - B[1]) * ((B[0] - db[0]) / max(1e-6, (B[0] - A[0])))
+                vejce.append([db[0], y_interp, db[1]])
             moje_hl = vejce[-1][2]
             uhel, antivejce = 0.0, [A]
             for j in range(1, 8 * vyhlazeni + 1):
                 uhel -= 90.0 / (8 * vyhlazeni + 1)
                 db = rotate_around([S[0], S[2]], [A[0], A[2]], -uhel)
-                antivejce.append([db[0], A[1], vejce[j][2]])
+                y_interp = B[1] + (A[1] - B[1]) * ((B[0] - db[0]) / max(1e-6, (B[0] - A[0])))
+                antivejce.append([db[0], y_interp, vejce[j][2]])
             for v in reversed(antivejce):
                 vejce.append(v)
             for j, v in enumerate(vejce):
@@ -825,31 +831,21 @@ def generate_single_group(col, grp, grp_idx, vyhlazeni):
                     v[2] = A[2] - (v[2] - A[2]) * hl_krk / (moje_hl - A[2])
             krk.append(vejce)
 
-        krk2 = []
-        for i, p in enumerate(krk):
-            so = [0.0, p[0][1]]
-            mn = line_intersection([[so[1], 0], [so[1], 1]], [[sikmystruny[0][1][1], naklopenikobylky], [sikmystruny[0][0][1], -naklopeninulaku]])[1]
-            prazec = []
-            for j, b in enumerate(p):
-                b2 = rotate_around(so, b, mn)
-                b3 = line_intersection([so, b2], [[krk[0][j][0], krk[0][j][1]], [krk[-1][j][0], krk[-1][j][1]]])
-                prazec.append([b3[0], b3[1], b[2]])
-            krk2.append(prazec)
-
         verts_nk, faces_nk, vert, spuntnul, spuntkon = [], [], 0, [], []
-        for i, v in enumerate(krk2):
+        for i, v in enumerate(krk):
             for j, b in enumerate(v):
                 verts_nk.append(b)
-                if j < len(v) - 1 and i < len(krk2) - 1:
+                if j < len(v) - 1 and i < len(krk) - 1:
                     sp, so_idx = vert + 1, vert + 16 * vyhlazeni + 3
                     faces_nk.append([vert, sp, so_idx + 1, so_idx])
                 if i == 0:
                     spuntnul.append(vert)
-                if i == len(krk2) - 1:
+                if i == len(krk) - 1:
                     spuntkon.append(vert)
                 vert += 1
         faces_nk.extend([spuntnul, spuntkon])
         created_objs.append(link_mesh_to_col(col, f"Neck{suffix}", verts_nk, [], faces_nk))
+
 
     def build_bone(nazev, idx_konce, smer_tloustky, tloustka, zaklad_levy, zaklad_pravy):
         vrcholy_obalky = [[st[idx_konce][0], st[idx_konce][1], st[idx_konce][2] + (st[2] / 2.0) * 1.15] for st in vsechnystruny]
@@ -1175,7 +1171,7 @@ class LUTHIER_OT_AddMeshInstrument(Operator):
     bl_options = {'REGISTER', 'UNDO'}
 
     preset: EnumProperty(name="Preset", items=preset_enum_items, update=_sync_f9_from_preset)
-    use_preset_multi_groups: BoolProperty(name="Use All Preset Groups (e.g. Banjo/Theorbo)", default=True)
+    use_preset_multi_groups: BoolProperty(name="Use All Preset Groups (e.g. Banjo/Theorbo)", default=False)
 
     left_handed: BoolProperty(name="Left-Handed", default=False)
     scale_to_mm: BoolProperty(name="Scale to mm (1000x)", default=True)
