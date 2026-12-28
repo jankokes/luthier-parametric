@@ -1,6 +1,3 @@
-# luthier-parametric
-Parametric string instrument generator for Blender
-
 # 🎸 Luthier Parametric
 
 **Multi-neck & multi-course parametric string instrument generator for Blender (4.2+).**
