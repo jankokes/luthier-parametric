@@ -6,20 +6,27 @@
 
 
 
-https://github.com/user-attachments/assets/22f581df-87c2-4dfd-ba3b-09fe4ce6e002
+
+
+https://github.com
+
+
 
 
 
 ## ✨ Core Features
 
-* **Consistent Action Across Every String:** Automatically calculates string height and neck relief so action remains uniform across the entire fretboard, with independent bass and treble adjustments.
+* **5 Parametric Headstock & Pegbox Styles:** Generate **Flat / Step-Down** (Fender-style), **Angled Solid** (Gibson-style), **Slotted** (Classical/Lute), **3D Pegbox & Carved Scroll** (Violin/Cello family with customizable turns, eye dimensions, and `1:X` tapered peg holes), or **Angled Harp / Zither Pinblocks**, complete with customizable `[Left, Right]` tuner layouts, row angles, and string-aligned hole routing.
+* **4 Neck Heel Construction Styles:** Choose between **None (Set-Neck / Flush)**, **Spanish Heel** (with selectable **Ellipse**, **Parabola**, or **Gothic Arch** cap shapes, hyperbolic curve control, and sharp central spine), **Bolt-On Heel**, and **Neck-Through Body** extensions.
+* **Per-String Bridge Intonation Compensation:** Fine-tune individual string speaking lengths via interactive EQ-style compensation sliders (with automatic linear interpolation between bass and treble extremes) directly on the bridge saddle.
+* **Consistent Action & Bridge Height Control:** Automatically calculates string height and neck relief so action remains uniform across the entire fretboard, with independent bass/treble action and extra bridge height adjustments.
 * **Multi-Neck & Multi-Course Architecture:** Supports an unlimited number of strings, grouped into single or multi-string courses (with customizable course spacing), across any number of independent necks or string banks (e.g., harp sections, drone strings, or extended bass borduns).
 * **6 Historical & Modern Temperaments + Microtonal EDO:** Built-in support for **12-TET**, **Pythagorean**, **Just Intonation (5-Limit)**, **Quarter-Comma Meantone**, **Werckmeister III**, and **Vallotti**, plus custom Equal Divisions of the Octave (**5 to 72 EDO**) and selectable tonic key.
 * **Fanned Frets (Multi-Scale):** Independent fan angles at both the nut and the bridge for ergonomic multi-scale instruments and harp-style fanned string layouts.
 * **Compound Fretboard Radius & Romberg Bevel:** Independently adjustable fretboard radius at the nut and bridge, plus optional Romberg beveling for bowed instruments.
 * **2 Scalloping Styles with Variable Depth:** Choose between **Classic (Symmetric)** and **Staggered (Asymmetric)** fretboard scalloping with continuously tapering depth from the nut to the bridge.
 * **Variable Neck Profile:** Parametric neck carving with adjustable depth and asymmetric profile shaping from nut to heel.
-* **Detailed 3D Hardware & Parts:** Generates separate, clean meshes for the neck, fretboard (with UV seam markings at fret positions), 3D T-profile frets (configurable crown width, crown height, tang width, and tang depth), slotted nut and bridge bones, and individual 3D strings scaled to exact gauges.
+* **Detailed 3D Hardware & Manifold Geometry:** Generates separate, clean, watertight (manifold) meshes ready for Boolean operations and 3D printing—including the neck, fretboard (with UV seam markings at fret positions), 3D T-profile frets (configurable crown width, crown height, tang width, and tang depth), slotted nut and bridge bones, headstock/scroll parts, and individual 3D strings scaled to exact gauges.
 * **Fretted & Fretless Modes:** Any instrument can be generated in either a fretted or fretless configuration with one click.
 * **Left-Handed Mirroring:** Instant left-handed conversion with properly flipped mesh normals.
 * **Real-World Millimeter Scaling (`1 BU = 1 mm`):** Generates instruments at true-to-life luthier dimensions ready for CAD export, CNC routing, or 3D printing.
