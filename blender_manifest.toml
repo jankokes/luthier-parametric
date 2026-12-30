@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "luthier_parametric"
-version = "1.3.3"
+version = "1.3.7"
 name = "Luthier Parametric"
 tagline = "Parametric string instrument generator"
 maintainer = "Jan Kokeš <kokeskokeskokes@gmail.com>"
